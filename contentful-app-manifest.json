@@ -1,0 +1,32 @@
+{
+  "functions": [
+    {
+      "id": "submitApprovalDecision",
+      "name": "Submit approval decision",
+      "description": "Computes tier-aware routing and transitions the entry's native Workflow step, then writes an audit comment.",
+      "path": "functions/submitApprovalDecision.js",
+      "entryFile": "functions/submitApprovalDecision.ts",
+      "allowNetworks": ["api.contentful.com"],
+      "accepts": ["appaction.call"]
+    }
+  ],
+  "actions": [
+    {
+      "id": "submitApprovalDecision",
+      "name": "Submit approval decision",
+      "description": "Approve or deny an entry and route its native Workflow to the correct step based on approver tier.",
+      "type": "function-invocation",
+      "category": "Custom",
+      "functionId": "submitApprovalDecision",
+      "parameters": [
+        { "id": "workflowId", "name": "Workflow ID", "type": "Symbol", "required": true },
+        { "id": "entryId", "name": "Entry ID", "type": "Symbol", "required": true },
+        { "id": "decision", "name": "Decision (approve|deny)", "type": "Symbol", "required": true },
+        { "id": "currentStepId", "name": "Current step ID", "type": "Symbol", "required": true },
+        { "id": "workflowVersion", "name": "Workflow version", "type": "Number", "required": true },
+        { "id": "approverEmail", "name": "Approver email", "type": "Symbol", "required": false },
+        { "id": "approverName", "name": "Approver name", "type": "Symbol", "required": false }
+      ]
+    }
+  ]
+}
