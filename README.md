@@ -114,6 +114,7 @@ npm run upsert-actions   # creates/updates the Custom App Action from the manife
 
 ## Scripts
 
+- `npm test` — run the Vitest suite (includes `src/lib/routing.test.ts` covering the routing engine).
 - `npm run dev` / `npm start` — local dev server.
 - `npm run build` — production frontend build.
 - `npm run build:functions` — bundle the Contentful Function (non-interactive).
